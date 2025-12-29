@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pesanan Diproses</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.box {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  max-width: 420px;
+}
+
+h2 {
+  color: #1b5e20;
+}
+
+.order-id {
+  background: #e8f5e9;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 15px 0;
+  font-weight: bold;
+}
+
+.status {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #333;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 25px;
+  background: #1b5e20;
+  color: white;
+  text-decoration: none;
+  border-radius: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>✅ Pesanan Berhasil</h2>
+
+  <p><strong>Pesanan Anda akan diproses oleh admin.</strong></p>
+  <p>Mohon menunggu konfirmasi melalui WhatsApp.</p>
+
+  <div class="order-id">
+    Nomor Pesanan: <span id="orderId"></span>
+  </div>
+
+  <div class="status">
+    Status Pesanan: <b>Diproses</b>
+  </div>
+
+  <a href="index.html" class="btn">Kembali ke Beranda</a>
+  <a href="invoice.html" class="btn" style="margin-left:10px;">
+  Lihat Invoice
+</a>
+
+</div>
+
+<script>
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let lastId = localStorage.getItem("lastOrderId");
+
+let order = orders.find(o => o.id === lastId);
+
+document.getElementById("orderId").innerText = order?.id || "-";
+document.querySelector(".status b").innerText = order?.status || "-";
+</script>
+
+
+</body>
+</html>

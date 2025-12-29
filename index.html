@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Berkah Sawit Tani.Id</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- ICON IG FB WA -->
+ <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-putih">Berkah </span>
+    <span class="logo-hijau">Sawit Tani</span>
+    <span class="logo-putih">.Id</span>
+    
+  </div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#produk">Produk</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#kontak">Kontak</a>
+
+  </nav>
+
+  <div class="nav-right">
+    <input type="text" id="search" placeholder="Cari pupuk..." onkeyup="searchProduk()">
+    <span id="search-count" style="color:white; margin-left:10px;"></span>
+    <a href="#" class="akun" onclick="openAkun()">Sign Akun</a>
+     <!-- TOMBOL ADMIN -->
+  <a href="admin-login.html" class="admin-btn">Admin</a>
+   <a href="akun.html" class="akun">Riwayat Pesanan</a>
+    <a href="cart.html" class="cart">🛒 <span id="cart-count">0</span></a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Pupuk Sawit Berkualitas</h1>
+    <p>Solusi terbaik untuk hasil kebun sawit maksimal</p>
+    <a href="#produk" class="btn">Belanja Sekarang</a>
+    <!-- LOKASI TOKO -->
+    <a href="https://www.google.com/maps?q=Rokan+Hulu+Riau"
+       target="_blank"
+       class="lokasi">
+      <i class="fas fa-map-marker-alt"></i>
+      <span>Rokan Hulu, Riau</span>
+    </a>
+<!-- INFO WILAYAH -->
+  <p class="hero-lokasi">
+    <i class="fas fa-location-dot"></i>
+    Melayani wilayah Riau & sekitarnya
+  </p>
+  </div>
+</section>
+
+<section id="produk" class="produk">
+<h2>Produk Pupuk Sawit</h2>
+
+<div class="produk-list">
+
+<div class="card">
+<img src="img/pupuk-urea.jpg">
+<h3>Pupuk Urea Sawit</h3>
+<p>Rp 120.000</p>
+<button onclick="addToCart('Pupuk Urea Sawit',120000,'img/pupuk-urea.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-npk.jpg">
+<h3>Pupuk NPK Sawit</h3>
+<p>Rp 150.000</p>
+<button onclick="addToCart('Pupuk NPK Sawit',150000,'img/pupuk-npk.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-organik.jpg">
+<h3>Pupuk Organik Sawit</h3>
+<p>Rp 100.000</p>
+<button onclick="addToCart('Pupuk Organik Sawit',100000,'img/pupuk-organik.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-za.jpg">
+<h3>Pupuk ZA Sawit</h3>
+<p>Rp 95.000</p>
+<button onclick="addToCart('Pupuk ZA Sawit',95000,'img/pupuk-za.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-kcl.jpg">
+<h3>Pupuk KCL Sawit</h3>
+<p>Rp 165.000</p>
+<button onclick="addToCart('Pupuk KCL Sawit',165000,'img/pupuk-kcl.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-dolomit.jpg">
+<h3>Pupuk Dolomit</h3>
+<p>Rp 85.000</p>
+<button onclick="addToCart('Pupuk Dolomit',85000, 'img/pupuk-dolomit.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-borate.jpg">
+<h3>Pupuk Borate Sawit</h3>
+<p>Rp 110.000</p>
+<button onclick="addToCart('Pupuk Borate Sawit',110000,'img/pupuk-borate.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-magnesium.jpg">
+<h3>Pupuk Magnesium</h3>
+<p>Rp 140.000</p>
+<button onclick="addToCart('Pupuk Magnesium',140000,'img/pupuk-magnesium.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-fosfat.jpg">
+<h3>Pupuk Fosfat Alam</h3>
+<p>Rp 130.000</p>
+<button onclick="addToCart('Pupuk Fosfat Alam',130000,'img/pupuk-fosfat.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-hayati.jpg">
+<h3>Pupuk Hayati Cair</h3>
+<p>Rp 90.000</p>
+<button onclick="addToCart('Pupuk Hayati Cair',90000,'img/pupuk-hayati.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-cair.jpg">
+<h3>Pupuk Cair Sawit</h3>
+<p>Rp 105.000</p>
+<button onclick="addToCart('Pupuk Cair Sawit',105000,'img/pupuk-cair.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-mikro.jpg">
+<h3>Pupuk Mikro Nutrisi</h3>
+<p>Rp 125.000</p>
+<button onclick="addToCart('Pupuk Mikro Nutrisi',125000,'img/pupuk-mikro.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-granul.jpg">
+<h3>Pupuk Granul Sawit</h3>
+<p>Rp 155.000</p>
+<button onclick="addToCart('Pupuk Granul Sawit',155000,'img/pupuk-granul.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-kompos.jpg">
+<h3>Pupuk Kompos Premium</h3>
+<p>Rp 80.000</p>
+<button onclick="addToCart('Pupuk Kompos Premium',80000,'img/pupuk-kompos.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-slowrelease.jpg">
+<h3>Pupuk Slow Release</h3>
+<p>Rp 175.000</p>
+<button onclick="addToCart('Pupuk Slow Release',175000, 'img/pupuk-slowrelease.jpg')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="img/pupuk-booster.jpg">
+<h3>Pupuk Booster Buah Sawit</h3>
+<p>Rp 160.000</p>
+<button onclick="addToCart('Pupuk Booster Buah Sawit',160000,'img/pupuk-booster.jpg')">Tambah</button>
+</div>
+
+</div>
+</section>
+
+<section id="tentang" class="tentang">
+<h2>Tentang Kami</h2>
+<p>
+    <strong>Berkah Sawit Tani.Id</strong> adalah mitra terpercaya petani sawit Indonesia
+    dalam menyediakan pupuk berkualitas tinggi dengan harga terjangkau.
+    Kami hadir untuk membantu meningkatkan produktivitas kebun sawit melalui
+    produk pupuk yang teruji, aman, dan sesuai kebutuhan tanaman.
+  </p>
+<p>Berkah Sawit Tani.Id adalah toko pupuk sawit terpercaya di Riau.</p>
+</section>
+<section class="keunggulan">
+  <h2>Kenapa Memilih Kami?</h2>
+
+  <div class="keunggulan-list">
+    <div class="unggul-card">✔ Produk Berkualitas & Teruji</div>
+    <div class="unggul-card">✔ Harga Terjangkau untuk Petani</div>
+    <div class="unggul-card">✔ Pengiriman Cepat & Aman</div>
+    <div class="unggul-card">✔ Cocok untuk Berbagai Jenis Sawit</div>
+    <div class="unggul-card">✔ Layanan Ramah & Responsif</div>
+  </div>
+</section>
+<section class="testimoni">
+  <h2>Apa Kata Pelanggan Kami?</h2>
+
+  <div class="testimoni-list">
+    <div class="testi-card">
+      <p>
+        “Setelah pakai pupuk dari Berkah Sawit Tani.Id,
+        pertumbuhan sawit saya jauh lebih bagus dan buah lebih lebat.”
+      </p>
+      <strong>– Andona Pasir Jambu, Petani Sawit Riau</strong>
+    </div>
+
+    <div class="testi-card">
+      <p>
+        “Harga terjangkau, pengiriman cepat, dan kualitas pupuknya mantap.
+        Sangat recommended!”
+      </p>
+      <strong>– Rival Kumu Induk, Pekebun Sawit</strong>
+    </div>
+
+    <div class="testi-card">
+      <p>
+        “Pelayanannya ramah dan cepat respon. Saya langganan di sini.”
+      </p>
+      <strong>– Ilman Nafi'an Pasir Jambu Utama, Petani Sawit</strong>
+    </div>
+  </div>
+</section>
+
+<footer id="kontak">
+  <h3>Hubungi Kami</h3>
+
+  <div class="kontak-icons">
+    <a href="https://instagram.com/berkahsawittani" target="_blank">
+      <i class="fab fa-instagram"></i>
+    </a>
+
+    <a href="https://facebook.com/berkahsawittani" target="_blank">
+      <i class="fab fa-facebook"></i>
+    </a>
+
+    <a href="https://wa.me/6281364615097" target="_blank">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <p>Rokan Hulu Project</p>
+   <p>“Dari Tani, untuk Hasil Sawit Terbaik”</p>
+  <p>© 2026 Berkah Sawit Tani.Id</p>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/6281234567890?text=Halo%20Admin%20Berkah%20Sawit%20Tani.Id"
+   class="wa-float" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- MODAL SIGN AKUN -->
+<div id="modalAkun" class="modal">
+  <div class="modal-box">
+    <span class="close" onclick="closeAkun()">&times;</span>
+    <h2 id="judulAkun">Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p id="switchText">
+      Belum punya akun?
+      <span onclick="switchMode()">Daftar</span>
+    </p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

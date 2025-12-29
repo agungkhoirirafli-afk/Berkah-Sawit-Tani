@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Keranjang</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7f4;
+  padding: 20px;
+  margin: 0;
+}
+
+h2 {
+  text-align: center;
+  color: #1b5e20;
+}
+
+.cart-container {
+  max-width: 900px;
+  margin: auto;
+  display: grid;
+  gap: 20px;
+}
+
+.cart-item {
+  background: white;
+  padding: 15px 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  flex-wrap: wrap;
+}
+
+.cart-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-right: 15px;
+}
+
+.item-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.item-info h3 {
+  margin: 0 0 5px 0;
+  font-size: 16px;
+  color: #1b5e20;
+}
+
+.item-qty {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 5px 0;
+}
+
+.item-qty button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: #1b5e20;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.item-qty input {
+  width: 50px;
+  padding: 5px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+
+.item-price {
+  font-size: 16px;
+  font-weight: bold;
+  color: #43a047;
+  margin-left: 15px;
+}
+
+.remove-btn {
+  background:#c62828;
+  color:white;
+  padding:6px 12px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  margin-left: auto;
+}
+
+.total-box {
+  margin-top: 25px;
+  text-align: right;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.checkout-btn {
+  display: block;
+  margin: 30px auto 0 auto;
+  padding: 12px 25px;
+  background: #1b5e20;
+  color: white;
+  text-decoration: none;
+  border-radius: 20px;
+  text-align: center;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.checkout-btn:hover {
+  background: #43a047;
+}
+
+.empty-cart {
+  text-align: center;
+  font-size: 16px;
+  color: #555;
+  margin-top: 50px;
+}
+
+/* RESPONSIVE DESIGN */
+@media screen and (max-width: 600px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cart-item img {
+    margin-bottom: 10px;
+  }
+
+  .item-price {
+    margin-left: 0;
+    margin-top: 5px;
+  }
+
+  .remove-btn {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+
+  .checkout-btn {
+    width: 100%;
+  }
+
+  .total-box {
+    text-align: left;
+    font-size: 16px;
+  }
+}
+</style>
+</head>
+<body>
+
+<h2>Keranjang Belanja</h2>
+<div class="cart-container" id="cartContainer"></div>
+<div class="total" id="total">Total: Rp 0</div>
+<a href="checkout.html" class="checkout-btn">Checkout</a>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+/* === SCRIPT CART FINAL === */
+function renderCart() {
+  const container = document.getElementById("cartContainer");
+  container.innerHTML = "";
+
+  if (cart.length === 0) {
+    container.innerHTML = `<div class="empty-cart">Keranjang masih kosong</div>`;
+    document.getElementById("total").innerText = "Total: Rp 0";
+    return;
+  }
+
+  let total = 0;
+
+  cart.forEach((item, index) => {
+    total += item.harga * item.qty;
+
+    const div = document.createElement("div");
+    div.className = "cart-item";
+    div.innerHTML = `
+      <img src="${item.gambar}" alt="${item.nama}">
+      <div class="item-info">
+        <h3>${item.nama}</h3>
+        <p>Harga: Rp ${item.harga.toLocaleString("id-ID")}</p>
+      </div>
+
+      <div class="item-qty">
+        <button onclick="ubahQty(${index}, -1)">-</button>
+        <input type="number" min="1" value="${item.qty}"
+          onchange="inputQty(${index}, this.value)">
+        <button onclick="ubahQty(${index}, 1)">+</button>
+      </div>
+
+      <div class="item-price">
+        Rp ${(item.harga * item.qty).toLocaleString("id-ID")}
+      </div>
+
+      <button class="remove-btn" onclick="hapusItem(${index})">Hapus</button>
+    `;
+    container.appendChild(div);
+  });
+
+  document.getElementById("total").innerText =
+    "Total: Rp " + total.toLocaleString("id-ID");
+}
+
+function ubahQty(index, delta) {
+  cart[index].qty += delta;
+  if (cart[index].qty < 1) cart[index].qty = 1;
+  simpanCart();
+}
+
+function inputQty(index, value) {
+  let qty = parseInt(value);
+  if (qty < 1 || isNaN(qty)) qty = 1;
+  cart[index].qty = qty;
+  simpanCart();
+}
+
+function hapusItem(index) {
+  if (confirm("Hapus item ini?")) {
+    cart.splice(index, 1);
+    simpanCart();
+  }
+}
+
+function simpanCart() {
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+  if (typeof updateCartCount === "function") updateCartCount();
+}
+
+renderCart();
+</script>
+
+
+</body>
+</html>

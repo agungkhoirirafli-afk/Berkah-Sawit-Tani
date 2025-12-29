@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Akun Saya</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .box { max-width: 900px; margin: 40px auto; background: #fff; padding: 20px; border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+  th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+  th { background: #1b5e20; color: white; }
+  .status { font-weight: bold; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Riwayat Pesanan Saya</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>No Pesanan</th>
+        <th>Tanggal</th>
+        <th>Metode</th>
+        <th>Produk</th> 
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="listPesanan"></tbody>
+  </table>
+</div>
+
+<script>
+let loginUser = localStorage.getItem("login");
+if (!loginUser) {
+  alert("Silakan login terlebih dahulu");
+  window.location.href = "index.html";
+}
+
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let myOrders = orders.filter(o => o.user === loginUser);
+
+let html = "";
+
+myOrders.forEach(o => {
+
+  // 🔹 OLAH PRODUK
+  let produk = o.items && o.items.length
+    ? o.items.map(p => `${p.nama} (${p.qty} pcs)`).join("<br>")
+    : "-";
+
+  html += `
+    <tr>
+      <td>${o.id}</td>
+      <td>${o.tanggal}</td>
+      <td>${o.metode}</td>
+      <td>${produk}</td>
+      <td class="status">${o.status}</td>
+    </tr>
+  `;
+});
+
+document.getElementById("listPesanan").innerHTML =
+  html || `<tr><td colspan="5">Belum ada pesanan</td></tr>`;
+</script>
+</body>
+</html>

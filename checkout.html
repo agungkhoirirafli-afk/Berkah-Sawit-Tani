@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f7f4; padding: 40px; text-align: center; }
+  h2 { color: #1b5e20; }
+  .metode-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; margin-top: 20px; }
+  .metode { background: white; padding: 20px; border-radius: 15px; cursor: pointer; width: 140px; text-align: center; box-shadow: 0 5px 10px rgba(0,0,0,0.1); transition: transform 0.2s; }
+  .metode:hover { transform: scale(1.05); box-shadow: 0 8px 15px rgba(0,0,0,0.2); }
+  .metode img { width: 60px; height: 60px; object-fit: contain; margin-bottom: 10px; }
+  .metode.selected { border: 2px solid #1b5e20; }
+  #paymentInfo { margin-top: 30px; padding: 20px; background: #fff; border-radius: 10px; display: none; text-align: left; max-width: 400px; margin-left: auto; margin-right: auto; }
+  #paymentInfo img { width: 150px; display: block; margin: 10px 0; }
+  button { margin-top: 20px; padding: 12px 25px; border: none; border-radius: 10px; background: #1b5e20; color: white; cursor: pointer; font-size: 16px; }
+  button:hover { background: #43a047; }
+</style>
+
+</head>
+<body>
+
+<h2>Checkout Berhasil 🌴</h2>
+<p>Terima kasih telah berbelanja di Berkah Sawit Tani.Id</p>
+
+
+<h3>Pilih Metode Pembayaran</h3>
+<div class="metode-container">
+  <div class="metode" id="tfbank" onclick="selectMethod('tfbank')">
+    <img src="img/bank.png" alt="Bank">
+    Transfer Bank
+  </div>
+  <div class="metode" id="dana" onclick="selectMethod('dana')">
+    <img src="img/dana.png" alt="DANA">
+    DANA
+  </div>
+  <div class="metode" id="gopay" onclick="selectMethod('gopay')">
+    <img src="img/gopay.png" alt="GoPay">
+    GoPay
+  </div>
+  <div class="metode" id="qris" onclick="selectMethod('qris')">
+    <img src="img/qris.png" alt="QRIS">
+    QRIS
+  </div>
+  <div class="metode" id="cod" onclick="selectMethod('cod')">
+    <img src="img/cod.png" alt="COD">
+    COD
+  </div>
+</div>
+
+<div id="paymentInfo"></div>
+<input 
+  type="tel" 
+  id="waPembeli" 
+  placeholder="Nomor WhatsApp (contoh: 08xxxx)" 
+  style="width:100%; padding:10px; margin-top:20px; border-radius:8px; border:1px solid #ccc;"
+>
+<textarea
+  id="alamatPembeli"
+  placeholder="Alamat Lengkap (Jl, Desa, Kecamatan, Kabupaten)"
+  style="width:100%; padding:10px; margin-top:15px; border-radius:8px; border:1px solid #ccc; resize:none; height:80px;"
+></textarea>
+
+
+<button onclick="selesai()">Bayar & Selesaikan</button>
+<p style="font-size:13px;color:#555;margin-top:10px;">
+📸 Setelah klik <b>Bayar & Selesaikan</b>, Anda akan diarahkan ke WhatsApp untuk mengirim bukti pembayaran.
+</p>
+
+<script>
+window.onload = () => {
+  const loginUser = localStorage.getItem("login");
+  if (!loginUser) {
+    alert("Silakan login terlebih dahulu!");
+    window.location.href = "index.html";
+  }
+};
+
+let selectedMethod = "";
+
+function selectMethod(method) {
+  selectedMethod = method;
+  document.querySelectorAll(".metode").forEach(m => m.classList.remove("selected"));
+  document.getElementById(method).classList.add("selected");
+
+  const info = document.getElementById("paymentInfo");
+  info.style.display = "block";
+
+  switch(method) {
+    case "tfbank":
+      info.innerHTML = `
+        <strong>Transfer Bank</strong><br>
+        Silakan transfer ke rekening Bank:<br>
+        <strong>1099-0101-7827-538 a.n AGUNG KHOIRI RAFLI</strong>
+      `;
+      break;
+    case "dana":
+      info.innerHTML = `
+        <strong>DANA</strong><br>
+        Silakan bayar melalui DANA ke nomor:<br>
+        <strong>0813-6461-5097</strong>
+      `;
+      break;
+    case "gopay":
+      info.innerHTML = `
+        <strong>GoPay</strong><br>
+        Silakan bayar melalui GoPay ke nomor:<br>
+        <strong>0813-6461-5097</strong>
+      `;
+      break;
+    case "qris":
+      info.innerHTML = `
+        <strong>QRIS</strong><br>
+        Silakan scan QRIS berikut:<br>
+        <img src="img/qris.jpg" alt="QRIS">
+      `;
+      break;
+    case "cod":
+       info.innerHTML = `
+    <strong>COD (Bayar di Tempat)</strong><br><br>
+
+    <label>Nama Penerima</label>
+    <input type="text" id="namaCOD" placeholder="Nama lengkap">
+
+    <label>No. HP</label>
+    <input type="text" id="hpCOD" placeholder="08xxxxxxxxxx">
+
+    <label>Alamat Lengkap</label>
+    <textarea id="alamatCOD" placeholder="Jl, Desa, Kecamatan, Kabupaten"></textarea>
+  `;
+  break;
+  }
+}
+
+function selesai() {
+  let waPembeli = document.getElementById("waPembeli").value.trim();
+   let alamatPembeli = document.getElementById("alamatPembeli").value.trim();
+  if (!waPembeli) {
+    alert("Nomor WhatsApp wajib diisi!");
+    return;
+  }
+   if (!alamatPembeli) {
+    alert("Alamat wajib diisi!");
+    return;
+  }
+  if (!selectedMethod) {
+    return alert("Silakan pilih metode pembayaran!");
+  }
+// 🔹 AMBIL USER YANG SUDAH LOGIN (LOGIN LAMA KAMU)
+  let loginUser = localStorage.getItem("login");
+
+  // 🔹 AMBIL PRODUK DARI CART
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+// 🔹 CEGAH CHECKOUT CART KOSONG (TEMPEL DI SINI)
+  if (cart.length === 0) {
+    alert("Keranjang masih kosong!");
+    return;
+  }
+
+ let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+  let orderId = "BST-" + Math.floor(100000 + Math.random() * 900000);
+let totalBayar = cart.reduce(
+  (total, item) => total + item.harga * item.qty,
+  0
+);
+
+  // 🔹 DATA PESANAN BARU (TERIKAT KE AKUN)
+  let dataPesanan = {
+  id: orderId,
+  user: loginUser,
+  wa: waPembeli,
+   alamat: alamatPembeli,
+  metode: selectedMethod,
+  tanggal: new Date().toLocaleString(),
+  status: selectedMethod === "cod"
+    ? "COD - Bayar di Tempat"
+    : "Menunggu Bukti Pembayaran",
+    total: totalBayar,
+
+
+  // 🔹 PRODUK YANG DIBELI
+items: cart.map(item => ({
+  nama: item.nama,
+  harga: item.harga,
+  qty: item.qty
+}))
+
+
+};
+
+
+  if (selectedMethod === "cod") {
+    let nama = document.getElementById("namaCOD").value.trim();
+    let hp = document.getElementById("hpCOD").value.trim();
+    let alamat = document.getElementById("alamatCOD").value.trim();
+
+    if (!nama || !hp || !alamat) {
+      return alert("Lengkapi data COD terlebih dahulu!");
+    }
+
+    dataPesanan.nama = nama;
+    dataPesanan.hp = hp;
+    dataPesanan.alamat = alamat;
+  }
+
+  orders.push(dataPesanan);
+  localStorage.setItem("orders", JSON.stringify(orders));
+  localStorage.setItem("lastOrderId", orderId);
+
+  localStorage.removeItem("cart");
+  // ===== KIRIM NOTIFIKASI WA KE ADMIN =====
+let adminWA = "6281364615097"; // GANTI NOMOR ADMIN
+
+let pesanWA =
+  "🔔 *PESANAN BARU BERKAH SAWIT TANI.ID*\n\n" +
+  "🆔 No Pesanan: " + orderId + "\n" +
+  "👤 User: " + loginUser + "\n" +
+  "💳 Metode Bayar: " + selectedMethod.toUpperCase() + "\n" +
+  "💰 Total Bayar: Rp " + totalBayar.toLocaleString("id-ID") + "\n" +
+  "📍 Alamat: " + alamatPembeli + "\n" +
+  "📅 Tanggal: " + new Date().toLocaleString() + "\n\n" +
+  "📸 *Silakan kirim BUKTI PEMBAYARAN (foto/ss) melalui chat ini.*";
+
+
+let waURL = "https://wa.me/" + adminWA + "?text=" + encodeURIComponent(pesanWA);
+
+// buka WhatsApp Admin
+if (selectedMethod !== "cod") {
+  window.open(waURL, "_blank");
+}
+
+  window.location.href = "orders.html";
+}
+
+</script>
+</body>
+</html>

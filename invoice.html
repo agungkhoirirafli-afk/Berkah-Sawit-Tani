@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Invoice Pesanan</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f7f4;
+  padding: 40px;
+}
+
+.invoice {
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+}
+
+h2 {
+  color: #1b5e20;
+  text-align: center;
+}
+
+hr {
+  margin: 20px 0;
+}
+
+.row {
+  margin: 10px 0;
+}
+
+strong {
+  display: inline-block;
+  width: 160px;
+}
+
+.btn {
+  margin-top: 25px;
+  padding: 10px 20px;
+  background: #1b5e20;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="invoice">
+  <h2>INVOICE PEMBELIAN</h2>
+  <p style="text-align:center;">Berkah Sawit Tani.Id</p>
+
+  <hr>
+
+  <div class="row"><strong>Nomor Pesanan</strong>: <span id="orderId"></span></div>
+  <div class="row"><strong>Tanggal</strong>: <span id="tanggal"></span></div>
+  <div class="row"><strong>Metode Bayar</strong>: <span id="metode"></span></div>
+  <div class="row">
+  <strong>Status</strong>:
+  <span id="statusBayar" style="color:#e65100;font-weight:bold;"></span>
+</div>
+
+  <h3>Produk yang Dibeli</h3>
+<ul id="produkList"></ul>
+<div class="row">
+  <strong>Total Bayar</strong>:
+  <span id="totalBayar" style="color:#1b5e20;font-weight:bold;"></span>
+</div>
+
+  <hr>
+
+  <p><strong>Catatan:</strong><br>
+  Pesanan Anda sedang diproses oleh admin.  
+  Kami akan menghubungi Anda via WhatsApp.</p>
+
+  <button class="btn" onclick="window.print()">Cetak Invoice</button>
+</div>
+
+<script>
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let lastOrderId = localStorage.getItem("lastOrderId");
+
+// ambil pesanan terakhir
+let pesanan = orders.find(o => o.id === lastOrderId);
+
+if (!pesanan) {
+  alert("Pesanan tidak ditemukan");
+} else {
+  document.getElementById("orderId").innerText = pesanan.id;
+  document.getElementById("tanggal").innerText = pesanan.tanggal;
+  document.getElementById("metode").innerText = pesanan.metode.toUpperCase();
+  document.getElementById("statusBayar").innerText =
+  pesanan.status || "Menunggu Bukti Pembayaran";
+  // tampilkan total bayar
+document.getElementById("totalBayar").innerText =
+  "Rp " + (pesanan.total || 0).toLocaleString("id-ID");
+
+
+
+  // tampilkan produk
+  let produkList = document.getElementById("produkList");
+
+  if (pesanan.items && pesanan.items.length > 0) {
+    pesanan.items.forEach(p => {
+      let li = document.createElement("li");
+      li.innerText = `${p.nama} (${p.qty} pcs)`;
+      produkList.appendChild(li);
+    });
+  } else {
+    produkList.innerHTML = "<li>-</li>";
+  }
+}
+</script>
+
+
+</body>
+</html>

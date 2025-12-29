@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Admin</title>
+<style>
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #e8f5e9, #f1f8f4);
+  padding: 30px;
+}
+
+/* CONTAINER */
+.box {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  max-width: 900px;
+  margin: auto;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.header h2 {
+  color: #1b5e20;
+  margin: 0;
+}
+
+.logout {
+  background: #c62828;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.logout:hover {
+  background: #b71c1c;
+}
+
+/* ORDER CARD */
+.item {
+  background: #f9fdf9;
+  border-left: 6px solid #1b5e20;
+  padding: 18px 20px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+/* TEXT */
+.item p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+/* STATUS BADGE */
+.status {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.Diproses { background: #fff3cd; color: #856404; }
+.Dikirim  { background: #cce5ff; color: #004085; }
+.Selesai  { background: #d4edda; color: #155724; }
+
+/* SELECT */
+select {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+/* ===== CONTROL BAR ===== */
+.control-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.control-bar input,
+.control-bar select {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  min-width: 200px;
+}
+
+.export-btn {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.export-btn:hover {
+  background: #1b5e20;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+<script>
+if (localStorage.getItem("adminLogin") !== "true") {
+  alert("Silakan login admin terlebih dahulu!");
+  window.location.href = "admin-login.html";
+}
+</script>
+
+<div class="box">
+    <button onclick="logoutAdmin()" style="margin-bottom:15px;background:#c62828;">
+  Logout Admin
+</button>
+  <h2>Dashboard Admin</h2>
+  <input type="text" id="search"
+placeholder="Cari Order ID / WhatsApp..."
+style="width:100%;padding:10px;border-radius:12px;
+border:1px solid #ccc;margin-bottom:20px;"
+onkeyup="filterOrder()">
+
+  <div id="data"></div>
+</div>
+
+
+
+<script>
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let data = document.getElementById("data");
+
+if (orders.length === 0) {
+  data.innerHTML = "<p>Tidak ada pesanan.</p>";
+} else {
+  data.innerHTML = "";
+  orders.forEach((o, index) => {
+    data.innerHTML += `
+      <div class="item">
+        <p><strong>Order ID:</strong> ${o.id}</p>
+        <p><strong>Metode:</strong> ${o.metode}</p>
+        <p><strong>Tanggal:</strong> ${o.tanggal}</p>
+        <p><strong>WhatsApp Pembeli:</strong> ${o.wa || "-"}</p>
+        ${o.wa ? `
+<a href="https://wa.me/62${o.wa.substring(1)}" target="_blank"
+   style="display:inline-block;margin-top:8px;
+   background:#25D366;color:white;padding:6px 14px;
+   border-radius:20px;text-decoration:none;font-size:13px;">
+📲 Chat Pembeli
+</a>
+` : ""}
+
+        <p><strong>Alamat Pembeli:</strong> ${o.alamat || "-"}</p>
+        <p><strong>Produk yang dibeli pembeli:</strong></p>
+        <p><strong>Total Bayar:</strong> 
+  <span style="color:#1b5e20;font-weight:bold;">
+    Rp ${(o.total || 0).toLocaleString("id-ID")}
+  </span>
+</p>
+
+<ul>
+  ${
+    o.items
+      ? o.items.map(p => `<li>${p.nama} (${p.qty} pcs)</li>`).join("")
+      : "<li>-</li>"
+  }
+</ul>
+
+
+
+        ${o.nama ? `
+          <p><strong>Nama:</strong> ${o.nama}</p>
+          <p><strong>HP:</strong> ${o.hp}</p>
+          <p><strong>Alamat:</strong> ${o.alamat}</p>
+        ` : ""}
+
+        <p>
+<strong>Status:</strong>
+<span class="status ${o.status}">
+  ${o.status || "Diproses"}
+</span>
+</p>
+
+        <select onchange="ubahStatus(${index}, this.value)">
+          <option value="Diproses" ${o.status=="Diproses"?"selected":""}>Diproses</option>
+          <option value="Dikirim" ${o.status=="Dikirim"?"selected":""}>Dikirim</option>
+          <option value="Selesai" ${o.status=="Selesai"?"selected":""}>Selesai</option>
+        </select>
+      </div>
+    `;
+  });
+}
+
+function ubahStatus(index, statusBaru) {
+  orders[index].status = statusBaru;
+  localStorage.setItem("orders", JSON.stringify(orders));
+  alert("Status pesanan berhasil diubah");
+}
+
+</script>
+
+<script>
+function logoutAdmin() {
+  localStorage.removeItem("adminLogin");
+  window.location.href = "admin-login.html";
+}
+
+</script>
+<script>
+function filterOrder() {
+  let q = document.getElementById("search").value.toLowerCase();
+  document.querySelectorAll(".item").forEach(item => {
+    item.style.display = item.innerText.toLowerCase().includes(q)
+      ? "block" : "none";
+  });
+}
+</script>
+
+
+</body>
+</html>
